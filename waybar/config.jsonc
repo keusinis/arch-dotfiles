@@ -1,0 +1,99 @@
+{
+  "reload_style_on_change": true,
+  "position": "top",
+  "modules-left": [
+    "hyprland/workspaces",
+    "custom/spotify"
+  ],
+  "modules-center": [
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "hyprland/language",
+    "custom/mic",
+    "pulseaudio",
+    "network",
+    "cpu",
+    "memory",
+    "clock"
+  ],
+  "hyprland/window": {
+    "tooltip": false
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "format-en": "EN",
+    "format-lt": "LT",
+    "on-click": "hyprctl switchxkblayout cx-2.4g-wireless-receiver next"
+  },
+  "clock": {
+    "format": "󰥔  {:%H:%M    %Y-%m-%d}",
+    "format-alt": "   {:%H:%M:%S}",
+    "timezone": "Europe/Vilnius",
+    "interval": 1,
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+      "weeks-pos": "none",
+      "on-scroll": 1,
+      "on-click-right": "mode",
+      "format": {
+        "months": "<span color='#ffead3'><b>{}</b></span>",
+        "days": "<span color='#ecc6d9'><b>{}</b></span>",
+        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+  "cpu": {
+    "format": "  {usage}%",
+    "interval": 2
+  },
+  "custom/spotify": {
+    "exec": "/usr/bin/python3 /home/rytis/custom_modules/mediaplayer.py --player spotify",
+    "format": "{}  ",
+    "return-type": "json",
+    "on-click": "playerctl --player=spotify play-pause",
+    "on-scroll-up": "playerctl --player=spotify next",
+    "on-scroll-down": "playerctl --player=spotify previous"
+  },
+  "memory": {
+    "format": "    {used:0.2f} / {total:0.2f} GB",
+    "interval": 3,
+    "tooltip": false
+  },
+  "temperature": {
+    "critical-threshold": 80,
+    "format": "{temperatureC}°C {icon}",
+    "format-icons": [
+      "",
+      ""
+    ]
+  },
+  "network": {
+    "interface": "wlo1",
+    "format-wifi": "  {bandwidthDownBits} /   {bandwidthUpBits} ",
+    "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
+    "format-linked": "{ifname} (No IP) ",
+    "format-disconnected": "Disconnected ",
+    "interval": 2,
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "  {volume}%",
+    "format-bluetooth": " {volume}%",
+    "format-bluetooth-muted": "  {volume}%",
+    "format-muted": "  {volume}%",
+    "on-click": "~/custom_modules/toggle_pavu.sh"
+  },
+  "custom/mic": {
+    "exec": "~/custom_modules/mic_status.sh",
+    "interval": 2,
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "interval": 1,
+    "tooltip": false
+  }
+}
+
